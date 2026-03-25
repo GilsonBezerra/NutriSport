@@ -26,13 +26,20 @@ kotlin {
     }
 
     sourceSets {
+
+        androidMain.dependencies {
+            implementation(compose.preview)
+            implementation(libs.androidx.activity.compose)
+            implementation(libs.splash.screen)
+        }
+
         commonMain.dependencies {
-            implementation(compose.runtime)
-            implementation(compose.foundation)
-            implementation(compose.material3)
-            implementation(compose.ui)
-            implementation(compose.components.resources)
-            implementation(compose.components.uiToolingPreview)
+            implementation(libs.runtime)
+            implementation(libs.foundation)
+            implementation(libs.material3)
+            implementation(libs.ui)
+            implementation(libs.components.resources)
+            implementation(libs.ui.tooling.preview)
             implementation(libs.androidx.lifecycle.viewmodel)
             implementation(libs.androidx.lifecycle.runtime.compose)
 
@@ -41,7 +48,7 @@ kotlin {
             implementation(libs.koin.compose.viewmodel)
 
             // implementation("io.kotzilla:kotzilla-sdk:1.2.0-Beta3")
-            implementation("io.kotzilla:kotzilla-sdk-ktor3:1.3.1")
+            implementation(libs.kotzilla.sdk.ktor3)
 
 //            implementation(project(":feature:auth"))
 //            implementation(project(":feature:details"))
